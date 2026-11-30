@@ -16,8 +16,6 @@ function detailLink(label, url, className) {
   return node;
 }
 
-document.getElementById('year').textContent = new Date().getFullYear();
-
 if (!project) {
   document.title = '未找到项目 · AndrewYU';
   document.getElementById('project-name').textContent = '未找到这个项目';

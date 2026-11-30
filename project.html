@@ -10,25 +10,17 @@
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="project.css" />
     <script src="content.js" defer></script>
+    <script src="store.js" defer></script>
+    <script src="core.js" defer></script>
     <script src="detail.js" defer></script>
   </head>
-  <body>
+  <body data-page="projects">
     <a class="skip-link" href="#main">跳到正文</a>
-    <header class="site-header">
-      <div class="shell header-inner">
-        <a class="brand" href="index.html" aria-label="AndrewYU，返回主页"><span class="brand-mark">A.</span><span>AndrewYU</span></a>
-        <nav class="main-nav" aria-label="主导航">
-          <a href="index.html#about">关于</a>
-          <a href="index.html#projects">我的网站</a>
-          <a href="index.html#links">链接与文件</a>
-        </nav>
-        <a class="header-github" href="https://github.com/AndrewYuZhenYu" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </div>
-    </header>
+    <header id="site-header"></header>
     <main id="main">
       <section class="detail-hero">
         <div class="shell">
-          <a class="detail-back" href="index.html#projects">返回所有网站</a>
+          <a class="detail-back" href="projects.html">返回项目中心</a>
           <div class="detail-hero-grid">
             <div>
               <p class="eyebrow"><span class="eyebrow-line"></span><span id="project-category"></span></p>
@@ -56,8 +48,8 @@
           <div><ol id="project-steps"></ol><p class="detail-note" id="project-note"></p></div>
         </div>
       </section>
-      <section class="detail-next"><div class="shell detail-next-inner"><div><p class="section-kicker">EXPLORE MORE / 继续探索</p><h2>看看其他作品</h2></div><a class="button button-light" href="index.html#projects">返回网站列表</a></div></section>
+      <section class="detail-next"><div class="shell detail-next-inner"><div><p class="section-kicker">EXPLORE MORE / 继续探索</p><h2>看看其他作品</h2></div><a class="button button-light" href="projects.html">返回项目中心</a></div></section>
     </main>
-    <footer class="site-footer"><div class="shell footer-inner"><div><span class="brand-mark">A.</span><span>让每个作品都有一个入口。</span></div><div><span>© <span id="year"></span> AndrewYU</span><a href="index.html">返回主页</a></div></div></footer>
+    <footer id="site-footer"></footer>
   </body>
 </html>

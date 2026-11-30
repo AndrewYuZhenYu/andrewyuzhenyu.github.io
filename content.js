@@ -100,6 +100,11 @@ window.siteContent = {
       }
     }
   ],
+  upcomingProjects: [
+    { name: "Android 课程表应用", description: "项目资料与公开入口待补充。", category: "学习工具" },
+    { name: "PDF Auto Bookmark", description: "项目资料与公开入口待补充。", category: "文档工具" },
+    { name: "IELTS Vocabulary", description: "项目资料与公开入口待补充。", category: "语言学习" }
+  ],
   links: [
     { title: "GitHub 主页", detail: "查看所有公开仓库", url: "https://github.com/AndrewYuZhenYu" }
   ],

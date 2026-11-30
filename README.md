@@ -6,7 +6,7 @@
 
 ## 更新内容
 
-- 在 `content.js` 的 `projects` 中新增或修改作品。`url` 是主入口；`alternate` 和 `source` 分别是备用入口与源码地址。
+- 在 `content.js` 的 `projects` 中新增或修改作品。`url` 是主入口；`alternate` 和 `source` 分别是备用入口与源码地址。每个作品需要唯一的 `slug` 和 `detail`，首页卡片会指向对应的详情页；有 README 时可填写 `readme` 链接。
 - 在 `content.js` 的 `links` 中添加其他网址。
 - 将公开文件放入 `files/`，再在 `content.js` 的 `files` 中添加标题、说明和相对路径，例如 `files/简历.pdf`。
 - 修改 `index.html` 中“关于”部分的介绍文字。

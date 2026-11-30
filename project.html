@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101d31" />
+    <meta name="description" content="了解 AndrewYU 的网站项目。" />
+    <title>项目介绍 · AndrewYU</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="project.css" />
+    <script src="content.js" defer></script>
+    <script src="detail.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到正文</a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="index.html" aria-label="AndrewYU，返回主页"><span class="brand-mark">A.</span><span>AndrewYU</span></a>
+        <nav class="main-nav" aria-label="主导航">
+          <a href="index.html#about">关于</a>
+          <a href="index.html#projects">我的网站</a>
+          <a href="index.html#links">链接与文件</a>
+        </nav>
+        <a class="header-github" href="https://github.com/AndrewYuZhenYu" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </header>
+    <main id="main">
+      <section class="detail-hero">
+        <div class="shell">
+          <a class="detail-back" href="index.html#projects">返回所有网站</a>
+          <div class="detail-hero-grid">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line"></span><span id="project-category"></span></p>
+              <h1 id="project-name"></h1>
+              <p class="detail-english" id="project-english"></p>
+              <p class="detail-lead" id="project-lead"></p>
+              <div class="detail-hero-actions" id="project-actions"></div>
+            </div>
+            <div class="detail-art" aria-hidden="true"><div class="detail-art-inner" id="project-symbol"></div></div>
+          </div>
+        </div>
+      </section>
+      <section class="section detail-overview">
+        <div class="shell detail-two-col">
+          <div><p class="section-kicker">THE PROJECT / 项目概览</p><h2>它是做什么的<span class="heading-period">.</span></h2></div>
+          <div><p id="project-overview"></p><div class="detail-audience"><h3>适合谁使用</h3><p id="project-audience"></p></div></div>
+        </div>
+      </section>
+      <section class="section detail-features">
+        <div class="shell"><p class="section-kicker">HIGHLIGHTS / 主要功能</p><h2>从想法到体验<span class="heading-period">.</span></h2><div class="detail-feature-grid" id="project-highlights"></div></div>
+      </section>
+      <section class="section detail-steps">
+        <div class="shell detail-two-col">
+          <div><p class="section-kicker">GET STARTED / 如何体验</p><h2>从这里开始<span class="heading-period">.</span></h2></div>
+          <div><ol id="project-steps"></ol><p class="detail-note" id="project-note"></p></div>
+        </div>
+      </section>
+      <section class="detail-next"><div class="shell detail-next-inner"><div><p class="section-kicker">EXPLORE MORE / 继续探索</p><h2>看看其他作品</h2></div><a class="button button-light" href="index.html#projects">返回网站列表</a></div></section>
+    </main>
+    <footer class="site-footer"><div class="shell footer-inner"><div><span class="brand-mark">A.</span><span>让每个作品都有一个入口。</span></div><div><span>© <span id="year"></span> AndrewYU</span><a href="index.html">返回主页</a></div></div></footer>
+  </body>
+</html>

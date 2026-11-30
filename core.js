@@ -41,9 +41,7 @@
   }
   const nav = [
     ['home', '首页', 'index.html'], ['about', '关于我', 'about.html'],
-    ['apps', '应用中心', 'apps.html'], ['projects', '项目中心', 'projects.html'],
-    ['navigator', '网站导航', 'navigator.html'], ['knowledge', '知识中心', 'knowledge.html'],
-    ['insights', '思想与文章', 'insights.html']
+    ['apps', '应用中心', 'apps.html'], ['navigator', '网站导航', 'navigator.html']
   ];
   const page = document.body.dataset.page || 'home';
   const header = document.getElementById('site-header');
@@ -53,7 +51,7 @@
     <div class="header-actions"><select class="language-select" id="language-select" aria-label="语言 / Language"><option value="zh">中文</option><option value="en">EN</option></select><button class="icon-button" id="search-open" type="button" aria-label="搜索" title="搜索 (⌘/Ctrl K)">${icon('search')}</button><button class="icon-button" id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">${icon('monitor')}</button><button class="icon-button mobile-menu-button" id="menu-toggle" type="button" aria-label="打开导航" aria-expanded="false">${icon('menu')}</button></div>
   </div><nav class="mobile-nav shell" id="mobile-nav" aria-label="移动导航" hidden>${nav.map(([id, name, href]) => `<a class="${page === id ? 'active' : ''}" href="${href}" ${page === id ? 'aria-current="page"' : ''}>${name}</a>`).join('')}</nav>`;
   const footer = document.getElementById('site-footer');
-  if (footer) footer.innerHTML = `<div class="shell footer-grid"><div><a class="wordmark" href="index.html">${icon('globe')}<span>AndrewYU<span class="wordmark-dot">.</span></span></a><p>探索技术，理解世界。</p></div><div><strong>探索</strong><a href="apps.html">应用中心</a><a href="projects.html">项目中心</a><a href="navigator.html">网站导航</a></div><div><strong>关于</strong><a href="about.html">关于我</a><a href="knowledge.html">知识中心</a></div><div><strong>连接</strong><a href="https://github.com/AndrewYuZhenYu" target="_blank" rel="noopener noreferrer">GitHub</a><a href="mailto:zhenyu_yu@outlook.com">zhenyu_yu@outlook.com</a></div></div><div class="shell footer-base"><span>© ${new Date().getFullYear()} AndrewYU</span><span>用好奇心持续建设。</span></div>`;
+  if (footer) footer.innerHTML = `<div class="shell footer-vision"><div><p class="section-label">LONG TERM / 长期方向</p><h2><span>在技术与现实问题之间，</span><span>持续建立连接。</span></h2></div><div class="footer-interests"><span>Computer Science</span><span>Software Engineering</span><span>Artificial Intelligence</span><span>Financial Technology</span></div></div><div class="shell footer-grid"><div><a class="wordmark" href="index.html">${icon('globe')}<span>AndrewYU<span class="wordmark-dot">.</span></span></a><p>探索技术，理解世界。</p></div><div><strong>探索</strong><a href="apps.html">应用中心</a><a href="navigator.html">网站导航</a></div><div><strong>关于</strong><a href="about.html">关于我</a></div><div><strong>连接</strong><a href="https://github.com/AndrewYuZhenYu" target="_blank" rel="noopener noreferrer">GitHub</a><a href="mailto:zhenyu_yu@outlook.com">zhenyu_yu@outlook.com</a><a href="mailto:andrewyuhq@gmail.com">andrewyuhq@gmail.com</a><a href="mailto:25531089@bjtu.edu.cn">25531089@bjtu.edu.cn</a></div></div><div class="shell footer-base"><span>© ${new Date().getFullYear()} AndrewYU</span><span>用好奇心持续建设。</span></div>`;
   const languageSelect = document.getElementById('language-select');
   try { languageSelect.value = localStorage.getItem('andrewyu.language') === 'en' ? 'en' : 'zh'; } catch { languageSelect.value = 'zh'; }
   languageSelect.addEventListener('change', () => { try { localStorage.setItem('andrewyu.language', languageSelect.value); } catch {} location.reload(); });

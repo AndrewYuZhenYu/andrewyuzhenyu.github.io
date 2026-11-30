@@ -1,6 +1,5 @@
 (function () {
-  const { icon, itemIcon } = window.portalUI;
-  const projects = window.siteContent.projects;
+  const { itemIcon } = window.portalUI;
   const appTarget = document.getElementById('home-apps');
   function makeApp(item) {
     const anchor = document.createElement('a');
@@ -20,27 +19,6 @@
     appTarget.replaceChildren(...items.map(makeApp));
     document.getElementById('home-apps-empty').hidden = items.length > 0;
   }
-  function renderProjects() {
-    const target = document.getElementById('home-projects');
-    target.replaceChildren();
-    projects.slice(0, 2).forEach(project => {
-      const card = document.createElement('article'); card.className = 'project-card';
-      const head = document.createElement('div'); head.className = 'project-head';
-      const symbol = document.createElement('span'); symbol.className = `project-icon tone-${project.slug}`; symbol.innerHTML = itemIcon(project);
-      const status = document.createElement('span'); status.className = 'status'; status.textContent = '已上线'; head.append(symbol,status);
-      const main = document.createElement('div'); main.className = 'project-main';
-      const name = document.createElement('h3'); name.textContent = project.name;
-      const english = document.createElement('p'); english.className = 'project-english'; english.textContent = project.english;
-      const desc = document.createElement('p'); desc.textContent = project.description;
-      main.append(name,english,desc);
-      const tags = document.createElement('div'); tags.className = 'tag-row'; project.features.forEach(feature => { const tag = document.createElement('span'); tag.className = 'chip'; tag.textContent = feature; tags.append(tag); });
-      const links = document.createElement('div'); links.className = 'project-links';
-      const detail = document.createElement('a'); detail.href = `project.html?project=${encodeURIComponent(project.slug)}`; detail.textContent = '查看项目';
-      const visit = document.createElement('a'); visit.href = project.url; visit.textContent = '访问网站'; visit.className = 'secondary'; visit.target = '_blank'; visit.rel = 'noopener noreferrer';
-      links.append(detail,visit); card.append(head,main,tags,links); target.append(card);
-    });
-  }
-  document.querySelectorAll('[data-icon]').forEach(node => { node.innerHTML = icon(node.dataset.icon); });
-  renderApps(); renderProjects();
+  renderApps();
   window.addEventListener('portal:datachange', renderApps);
 })();

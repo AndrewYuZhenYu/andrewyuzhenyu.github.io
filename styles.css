@@ -26,3 +26,38 @@
 .contact-list a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
 .footer-grid a:not(.wordmark){overflow-wrap:anywhere}
 @media(max-width:540px){.language-select{font-size:11px;margin-right:0}.header-actions{gap:0}}
+
+/* Secondary pages give their tools and content the first screen. */
+.section{padding:64px 0}
+.section-tight{padding:50px 0}
+.page-hero{padding:32px 0 30px}
+.page-hero .eyebrow{margin-bottom:9px}
+.page-hero h1{font-size:clamp(30px,3.5vw,43px);line-height:1.2;margin-bottom:8px;letter-spacing:-.045em}
+.page-hero p:last-child{max-width:880px;font-size:15px;line-height:1.65}
+.catalog-section{padding:20px 0 56px}
+.catalog-toolbar{margin:0 0 14px}
+.catalog-note{padding:10px 13px;font-size:12px;margin:24px 0 0}
+#catalog-feedback:empty{display:none}
+
+/* A card launches the application; its small controls stay independently usable. */
+.app-entry{position:relative;cursor:pointer}
+.entry-card-hit{position:absolute;inset:0;z-index:1;border-radius:inherit}
+.entry-card-hit:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app-entry .entry-actions{position:relative;z-index:2;justify-content:flex-end}
+.app-entry:hover .entry-title{color:var(--blue)}
+
+/* Long-term direction and regular links share one dark footer. */
+#site-footer{background:var(--navy-deep);border-top:0;color:#e8f0f8;padding:45px 0 19px}
+.footer-vision{display:grid;grid-template-columns:1.1fr 1fr;align-items:end;gap:40px;padding-bottom:27px;border-bottom:1px solid rgba(255,255,255,.18);margin-bottom:29px}
+.footer-vision .section-label{color:#a9c6e8;font-size:11px;margin-bottom:9px}
+.footer-vision h2{font-size:clamp(23px,2.4vw,31px);line-height:1.35;letter-spacing:-.04em;margin:0}
+.footer-vision h2 span{display:block}
+.footer-interests{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+.footer-interests span{border:1px solid rgba(255,255,255,.22);padding:7px 11px;border-radius:5px;color:#c7d8e8;font-size:12px}
+.footer-grid .wordmark,.footer-grid strong{color:#f3f7fb}
+.footer-grid .wordmark .icon{color:#a9c6e8}
+.footer-grid p,.footer-grid a:not(.wordmark){color:#c0cfdd}
+.footer-grid a:hover{color:#fff}
+.footer-base{border-color:rgba(255,255,255,.18);color:#aebed0;margin-top:29px}
+@media(max-width:750px){.section{padding:46px 0}.section-tight{padding:37px 0}.page-hero{padding:27px 0 26px}.page-hero h1{font-size:clamp(27px,8vw,35px)}.footer-vision{grid-template-columns:1fr;gap:18px}.footer-interests{justify-content:flex-start}}
+@media(max-width:540px){.page-hero{padding:20px 0 18px}.page-hero h1{font-size:29px;line-height:1.16}.page-hero p:last-child{font-size:14px;line-height:1.55}.catalog-toolbar #catalog-category,.catalog-toolbar #catalog-sort{flex:1 1 calc(50% - 5px);width:calc(50% - 5px);min-width:0}}

@@ -40,6 +40,7 @@
   }
   function makeEntry(item, sortable) {
     const card=make('article','entry-card'); card.draggable=sortable;
+    if (isApps) card.classList.add('app-entry');
     const head=make('div','entry-head'); const lines=make('div');
     const title=make('strong','entry-title',item.title); const url=make('span','entry-url',(()=>{try{return new URL(item.url).hostname;}catch{return item.url;}})());
     lines.append(title,url); head.append(iconFor(item),lines);
@@ -49,14 +50,22 @@
     if(item.pinned) tags.append(make('span','entry-tag','置顶'));
     if(item.visits) tags.append(make('span','entry-tag',`访问 ${item.visits} 次`));
     const actions=make('div','entry-actions');
-    const visit=make('a','button button-outline button-small','打开'); visit.href=item.url; visit.target='_blank'; visit.rel='noopener noreferrer';
-    visit.addEventListener('click',()=>setTimeout(()=>store.recordVisit(item.id),0)); actions.append(visit);
+    if (!isApps) {
+      const visit=make('a','button button-outline button-small','打开'); visit.href=item.url; visit.target='_blank'; visit.rel='noopener noreferrer';
+      visit.addEventListener('click',()=>setTimeout(()=>store.recordVisit(item.id),0)); actions.append(visit);
+    }
     if(item.projectSlug){const detail=make('a','tiny-button');detail.href=`project.html?project=${encodeURIComponent(item.projectSlug)}`;detail.title='项目介绍';detail.setAttribute('aria-label',`${item.title}项目介绍`);detail.innerHTML=icon('book');actions.append(detail);}
     actions.append(tiny(`${item.title}：${item.favorite?'取消收藏':'收藏'}`,'star',()=>store.upsertItem({...item,favorite:!item.favorite}),item.favorite));
     actions.append(tiny(`${item.title}：${item.pinned?'取消置顶':'置顶'}`,'pin',()=>store.upsertItem({...item,pinned:!item.pinned}),item.pinned));
     actions.append(tiny(`编辑${item.title}`,'edit',()=>openItemDialog(item)));
     actions.append(tiny(`删除${item.title}`,'trash',()=>confirmAction(`删除“${item.title}”？此操作只影响当前浏览器，可通过备份恢复。`,()=>{store.deleteItem(item.id);feedback('条目已删除。');})));
     card.append(head,description,tags,actions);
+    if (isApps) {
+      const launch=make('a','entry-card-hit'); launch.href=item.url; launch.target='_blank'; launch.rel='noopener noreferrer'; launch.draggable=false;
+      launch.setAttribute('aria-label',`打开${item.title}`);
+      launch.addEventListener('click',()=>setTimeout(()=>store.recordVisit(item.id),0));
+      card.prepend(launch);
+    }
     card.addEventListener('dragstart',event=>{event.stopPropagation();event.dataTransfer.setData('text/portal-item',item.id);card.classList.add('dragging');});
     card.addEventListener('dragend',()=>card.classList.remove('dragging'));
     card.addEventListener('dragover',event=>{if(event.dataTransfer.types.includes('text/portal-item')){event.preventDefault();card.classList.add('drag-over');}});

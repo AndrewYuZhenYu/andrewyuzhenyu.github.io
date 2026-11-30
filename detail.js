@@ -32,7 +32,7 @@ if (!project) {
   document.getElementById('project-name').textContent = project.name;
   document.getElementById('project-english').textContent = project.english;
   document.getElementById('project-lead').textContent = detail.lead;
-  document.getElementById('project-symbol').textContent = project.symbol;
+  document.getElementById('project-symbol').innerHTML = window.portalUI.itemIcon(project);
   document.getElementById('project-overview').textContent = detail.overview;
   document.getElementById('project-audience').textContent = detail.audience;
   document.getElementById('project-note').textContent = detail.note;

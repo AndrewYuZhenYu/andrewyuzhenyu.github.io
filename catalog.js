@@ -1,6 +1,6 @@
 (function () {
   const store = window.portalStore;
-  const { icon } = window.portalUI;
+  const { icon, itemIcon } = window.portalUI;
   const mode = document.body.dataset.page;
   const isApps = mode === 'apps';
   const $ = id => document.getElementById(id);
@@ -28,13 +28,11 @@
     confirmDialog.showModal();
   }
   function iconFor(item) {
-    const box = make('span', 'entry-icon');
+    const box = make('span', `entry-icon tone-${item.projectSlug || item.categoryId || 'other'}`);
     const image = make('img');
     image.alt = '';
-    try { image.src = item.iconUrl || `${new URL(item.url).origin}/favicon.ico`; }
-    catch { image.src = ''; }
-    image.onerror = () => { box.textContent = item.title.slice(0, 1).toUpperCase(); };
-    box.append(image);
+    if (item.iconUrl) { image.src = item.iconUrl; image.onerror = () => { box.innerHTML = itemIcon(item); }; box.append(image); }
+    else box.innerHTML = itemIcon(item);
     return box;
   }
   function tiny(name, glyph, action, active = false) {
@@ -89,7 +87,7 @@
   }
   function filtered(items) {
     const query=$('catalog-search').value.trim().toLocaleLowerCase();
-    return items.filter(item=>`${item.title} ${item.url} ${item.description}`.toLocaleLowerCase().includes(query));
+    return items.filter(item=>[item.title,item.url,item.description].flatMap(value=>[value,window.portalI18n.translate(value)]).join(' ').toLocaleLowerCase().includes(query));
   }
   function renderApps(data) {
     const select=$('catalog-category'), previous=select.value;

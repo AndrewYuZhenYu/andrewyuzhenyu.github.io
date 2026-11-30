@@ -1,13 +1,13 @@
 (function () {
-  const { icon } = window.portalUI;
+  const { icon, itemIcon } = window.portalUI;
   const projects = window.siteContent.projects;
   const appTarget = document.getElementById('home-apps');
   function makeApp(item) {
     const anchor = document.createElement('a');
     anchor.className = 'app-tile'; anchor.href = item.url; anchor.target = '_blank'; anchor.rel = 'noopener noreferrer';
-    const symbol = document.createElement('span'); symbol.className = 'tile-icon';
-    if (item.iconUrl) { const image = document.createElement('img'); image.src = item.iconUrl; image.alt = ''; image.onerror = () => image.replaceWith(document.createTextNode(item.title.slice(0, 1))); symbol.append(image); }
-    else symbol.textContent = item.title.slice(0, 1);
+    const symbol = document.createElement('span'); symbol.className = `tile-icon tone-${item.projectSlug || item.categoryId || 'other'}`;
+    if (item.iconUrl) { const image = document.createElement('img'); image.src = item.iconUrl; image.alt = ''; image.onerror = () => { symbol.innerHTML = itemIcon(item); }; symbol.append(image); }
+    else symbol.innerHTML = itemIcon(item);
     const title = document.createElement('strong'); title.textContent = item.title;
     const description = document.createElement('p'); description.textContent = item.description;
     const meta = document.createElement('span'); meta.className = 'tile-meta'; meta.textContent = '打开应用';
@@ -26,7 +26,7 @@
     projects.slice(0, 2).forEach(project => {
       const card = document.createElement('article'); card.className = 'project-card';
       const head = document.createElement('div'); head.className = 'project-head';
-      const symbol = document.createElement('span'); symbol.className = 'project-icon'; symbol.textContent = project.symbol;
+      const symbol = document.createElement('span'); symbol.className = `project-icon tone-${project.slug}`; symbol.innerHTML = itemIcon(project);
       const status = document.createElement('span'); status.className = 'status'; status.textContent = '已上线'; head.append(symbol,status);
       const main = document.createElement('div'); main.className = 'project-main';
       const name = document.createElement('h3'); name.textContent = project.name;

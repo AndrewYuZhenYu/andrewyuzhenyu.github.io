@@ -11,6 +11,7 @@
     wallet: '<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 9V5a2 2 0 0 1 2-2h13M16 13h5"/><circle cx="16" cy="13" r="1"/>',
     languages: '<path d="M3 5h12M9 3v2m4 0c-.8 5-3.6 9-8 12M5 9c1.5 3 4 5.4 7 7M13 21l4.5-10L22 21m-7.5-3h6"/>',
     file: '<path d="M6 2h8l4 4v16H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z"/><path d="M14 2v5h5M8 12h8M8 16h6"/>',
+    calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/>',
     book: '<path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22V4.5ZM4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>',
     code: '<path d="m8 8-4 4 4 4m8-8 4 4-4 4m-3-11-2 14"/>',
     compass: '<circle cx="12" cy="12" r="9"/><path d="m15 9-2 4-4 2 2-4 4-2Z"/>',
@@ -32,21 +33,30 @@
   function icon(name, className = '') {
     return `<svg class="icon ${className}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name] || icons.grid}</svg>`;
   }
+  function itemIcon(item) {
+    const glyph = ({ 'knowledge-base': 'book', 'lexicon-studio': 'languages', 'asset-ledger': 'wallet', pdfline: 'file' })[item.projectSlug || item.slug]
+      || ({ self: 'grid', ai: 'compass', development: 'code', research: 'book', finance: 'wallet', learning: 'calendar', news: 'file', cloud: 'globe', tools: 'grid' })[item.categoryId]
+      || (item.id === 'github' ? 'code' : 'globe');
+    return icon(glyph);
+  }
   const nav = [
     ['home', '首页', 'index.html'], ['about', '关于我', 'about.html'],
-    ['projects', '项目中心', 'projects.html'], ['apps', '应用中心', 'apps.html'],
+    ['apps', '应用中心', 'apps.html'], ['projects', '项目中心', 'projects.html'],
     ['navigator', '网站导航', 'navigator.html'], ['knowledge', '知识中心', 'knowledge.html'],
-    ['insights', '思想与文章', 'insights.html'], ['resume', '个人履历', 'resume.html']
+    ['insights', '思想与文章', 'insights.html']
   ];
   const page = document.body.dataset.page || 'home';
   const header = document.getElementById('site-header');
   if (header) header.innerHTML = `<div class="topbar shell">
     <a class="wordmark" href="index.html" aria-label="AndrewYU 首页">${icon('globe')}<span>AndrewYU<span class="wordmark-dot">.</span></span></a>
     <nav class="desktop-nav" aria-label="主导航">${nav.map(([id, name, href]) => `<a class="${page === id ? 'active' : ''}" href="${href}" ${page === id ? 'aria-current="page"' : ''}>${name}</a>`).join('')}</nav>
-    <div class="header-actions"><button class="icon-button" id="search-open" type="button" aria-label="搜索" title="搜索 (⌘/Ctrl K)">${icon('search')}</button><button class="icon-button" id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">${icon('monitor')}</button><button class="icon-button mobile-menu-button" id="menu-toggle" type="button" aria-label="打开导航" aria-expanded="false">${icon('menu')}</button></div>
+    <div class="header-actions"><select class="language-select" id="language-select" aria-label="语言 / Language"><option value="zh">中文</option><option value="en">EN</option></select><button class="icon-button" id="search-open" type="button" aria-label="搜索" title="搜索 (⌘/Ctrl K)">${icon('search')}</button><button class="icon-button" id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">${icon('monitor')}</button><button class="icon-button mobile-menu-button" id="menu-toggle" type="button" aria-label="打开导航" aria-expanded="false">${icon('menu')}</button></div>
   </div><nav class="mobile-nav shell" id="mobile-nav" aria-label="移动导航" hidden>${nav.map(([id, name, href]) => `<a class="${page === id ? 'active' : ''}" href="${href}" ${page === id ? 'aria-current="page"' : ''}>${name}</a>`).join('')}</nav>`;
   const footer = document.getElementById('site-footer');
-  if (footer) footer.innerHTML = `<div class="shell footer-grid"><div><a class="wordmark" href="index.html">${icon('globe')}<span>AndrewYU<span class="wordmark-dot">.</span></span></a><p>探索技术，理解世界。</p></div><div><strong>探索</strong><a href="projects.html">项目中心</a><a href="apps.html">应用中心</a><a href="navigator.html">网站导航</a></div><div><strong>关于</strong><a href="about.html">关于我</a><a href="knowledge.html">知识中心</a><a href="resume.html">个人履历</a></div><div><strong>连接</strong><a href="https://github.com/AndrewYuZhenYu" target="_blank" rel="noopener noreferrer">GitHub</a></div></div><div class="shell footer-base"><span>© ${new Date().getFullYear()} AndrewYU</span><span>用好奇心持续建设。</span></div>`;
+  if (footer) footer.innerHTML = `<div class="shell footer-grid"><div><a class="wordmark" href="index.html">${icon('globe')}<span>AndrewYU<span class="wordmark-dot">.</span></span></a><p>探索技术，理解世界。</p></div><div><strong>探索</strong><a href="apps.html">应用中心</a><a href="projects.html">项目中心</a><a href="navigator.html">网站导航</a></div><div><strong>关于</strong><a href="about.html">关于我</a><a href="knowledge.html">知识中心</a></div><div><strong>连接</strong><a href="https://github.com/AndrewYuZhenYu" target="_blank" rel="noopener noreferrer">GitHub</a><a href="mailto:zhenyu_yu@outlook.com">zhenyu_yu@outlook.com</a></div></div><div class="shell footer-base"><span>© ${new Date().getFullYear()} AndrewYU</span><span>用好奇心持续建设。</span></div>`;
+  const languageSelect = document.getElementById('language-select');
+  try { languageSelect.value = localStorage.getItem('andrewyu.language') === 'en' ? 'en' : 'zh'; } catch { languageSelect.value = 'zh'; }
+  languageSelect.addEventListener('change', () => { try { localStorage.setItem('andrewyu.language', languageSelect.value); } catch {} location.reload(); });
   const menuButton = document.getElementById('menu-toggle');
   menuButton?.addEventListener('click', () => {
     const panel = document.getElementById('mobile-nav');
@@ -94,9 +104,10 @@
     if (!q) { const empty = document.createElement('p'); empty.className = 'search-empty'; empty.textContent = '输入关键词，快速找到项目、应用和页面。'; results.append(empty); return; }
     const matches = (text) => String(text || '').toLocaleLowerCase().includes(q);
     let count = 0;
-    (window.siteContent?.projects || []).filter(p => matches(`${p.name} ${p.english} ${p.description}`)).forEach(p => { addResult(p.name, '项目介绍', `project.html?project=${encodeURIComponent(p.slug)}`); count++; });
-    window.portalStore.snapshot().items.filter(i => matches(`${i.title} ${i.description} ${i.url}`)).slice(0, 15).forEach(i => { addResult(i.title, i.kind === 'app' ? '应用 · 本机条目' : '网站 · 本机条目', i.url, i.id); count++; });
-    nav.filter(([, label]) => matches(label)).forEach(([, label, href]) => { addResult(label, '网站页面', href); count++; });
+    const bilingual = parts => parts.flatMap(part => [part, window.portalI18n.translate(part)]).join(' ');
+    (window.siteContent?.projects || []).filter(p => matches(bilingual([p.name,p.english,p.description,p.category]))).forEach(p => { addResult(p.name, '项目介绍', `project.html?project=${encodeURIComponent(p.slug)}`); count++; });
+    window.portalStore.snapshot().items.filter(i => matches(bilingual([i.title,i.description,i.url]))).slice(0, 15).forEach(i => { addResult(i.title, i.kind === 'app' ? '应用 · 本机条目' : '网站 · 本机条目', i.url, i.id); count++; });
+    nav.filter(([, label]) => matches(bilingual([label]))).forEach(([, label, href]) => { addResult(label, '网站页面', href); count++; });
     if (!count) { const empty = document.createElement('p'); empty.className = 'search-empty'; empty.textContent = '没有找到匹配的内容。'; results.append(empty); }
   }
   function openSearch() { if (!dialog.open) dialog.showModal(); searchInput.value = ''; search(''); searchInput.focus(); }
@@ -105,5 +116,5 @@
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
   searchInput.addEventListener('input', () => search(searchInput.value));
   document.addEventListener('keydown', event => { if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); openSearch(); } });
-  window.portalUI = { icon, nav, openSearch };
+  window.portalUI = { icon, itemIcon, nav, openSearch };
 })();

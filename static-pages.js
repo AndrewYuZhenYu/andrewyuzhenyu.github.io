@@ -17,11 +17,4 @@
     });
   }
   document.querySelectorAll('[data-icon]').forEach(node => { node.innerHTML = icon(node.dataset.icon); });
-  const list = document.getElementById('resume-projects');
-  if (list) window.siteContent.projects.forEach(project => {
-    const item=document.createElement('li');
-    const link=document.createElement('a'); link.href=`project.html?project=${encodeURIComponent(project.slug)}`; link.textContent=project.name;
-    item.append(link, document.createTextNode(` — ${project.description}`)); list.append(item);
-  });
-  document.getElementById('print-resume')?.addEventListener('click', () => window.print());
 })();

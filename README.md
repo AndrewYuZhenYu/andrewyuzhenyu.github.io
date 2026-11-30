@@ -1,6 +1,8 @@
-# YuZhenyu 的个人网站
+# AndrewYU 的个人网站
 
 这是一个无需构建工具的静态网站，可直接部署到 GitHub Pages。目标仓库名为 `andrewyuzhenyu.github.io`，首页地址为 `https://andrewyuzhenyu.github.io/`。
+
+网页显示名称是 `AndrewYU`。站点网址由 GitHub 用户名 `AndrewYuZhenYu` 决定，显示名称可以独立修改。
 
 ## 更新内容
 

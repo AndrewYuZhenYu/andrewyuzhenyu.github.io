@@ -4,7 +4,7 @@
     ['首页','Home'],['关于我','About'],['应用中心','Apps'],['项目中心','Projects'],['网站导航','Navigator'],['知识中心','Knowledge'],['思想与文章','Writing'],
     ['主导航','Main navigation'],['移动导航','Mobile navigation'],['打开导航','Open navigation'],['关闭导航','Close navigation'],['跳到正文','Skip to content'],['语言 / Language','Language'],
     ['AndrewYU 首页','AndrewYU home'],['搜索','Search'],['切换主题','Change theme'],['全局搜索','Global search'],['关闭搜索','Close search'],
-    ['探索技术，理解世界。','Explore technology. Understand the world.'],['用好奇心持续建设。','Keep building with curiosity.'],['探索','Explore'],['关于','About'],['连接','Connect'],
+    ['探索技术，理解世界。','Explore technology. Understand the world.'],['用好奇心持续建设。','Keep building with curiosity.'],['探索','Explore'],['关于','About'],['链接','Links'],
     ['主题：跟随系统；点击切换','Theme: system; click to change'],['主题：浅色；点击切换','Theme: light; click to change'],['主题：深色；点击切换','Theme: dark; click to change'],
     ['搜索 (⌘/Ctrl K)','Search (⌘/Ctrl K)'],['搜索项目、应用、网站或页面','Search projects, apps, sites or pages'],['按 Esc 关闭 · 仅搜索公开内容与此浏览器保存的条目','Press Esc to close · Searches public content and items saved in this browser'],
     ['输入关键词，快速找到项目、应用和页面。','Type to find projects, apps and pages.'],['没有找到匹配的内容。','No matching results.'],['项目介绍','Project details'],['应用 · 本机条目','App · saved here'],['网站 · 本机条目','Site · saved here'],['网站页面','Site page'],

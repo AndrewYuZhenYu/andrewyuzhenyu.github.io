@@ -13,6 +13,7 @@
     file: '<path d="M6 2h8l4 4v16H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z"/><path d="M14 2v5h5M8 12h8M8 16h6"/>',
     calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/>',
     book: '<path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22V4.5ZM4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>',
+    library: '<path d="M2 20h20M4 6h4v12H4zM9 3h4v15H9zM15 5l4-.7 2.2 13.7-4 .7L15 5ZM4 9h4M9 7h4M15.7 9l4-.7"/>',
     code: '<path d="m8 8-4 4 4 4m8-8 4 4-4 4m-3-11-2 14"/>',
     compass: '<circle cx="12" cy="12" r="9"/><path d="m15 9-2 4-4 2 2-4 4-2Z"/>',
     user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
@@ -34,7 +35,7 @@
     return `<svg class="icon ${className}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name] || icons.grid}</svg>`;
   }
   function itemIcon(item) {
-    const glyph = ({ 'knowledge-base': 'book', 'lexicon-studio': 'languages', 'asset-ledger': 'wallet', 'personal-digital-library': 'book', pdfline: 'file' })[item.projectSlug || item.slug]
+    const glyph = ({ 'knowledge-base': 'book', 'lexicon-studio': 'languages', 'asset-ledger': 'wallet', 'personal-digital-library': 'library', pdfline: 'file' })[item.projectSlug || item.slug]
       || ({ self: 'grid', ai: 'compass', development: 'code', research: 'book', finance: 'wallet', learning: 'calendar', news: 'file', cloud: 'globe', tools: 'grid' })[item.categoryId]
       || (item.id === 'github' ? 'code' : 'globe');
     return icon(glyph);

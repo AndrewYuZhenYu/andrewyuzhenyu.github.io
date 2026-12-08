@@ -79,7 +79,7 @@ window.siteContent = {
       name: "藏书室",
       english: "Personal Digital Library",
       category: "个人 · 图书管理",
-      icon: "book",
+      icon: "library",
       description: "整理个人电子书馆藏、版本、文件与存储位置，支持本地扫描、检索统计和备份。",
       features: ["馆藏管理", "文件扫描", "数据备份"],
       url: "https://andrewyuzhenyu.github.io/PersonalDigitalLibrary/",

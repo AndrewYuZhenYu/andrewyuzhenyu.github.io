@@ -34,7 +34,7 @@
     return `<svg class="icon ${className}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name] || icons.grid}</svg>`;
   }
   function itemIcon(item) {
-    const glyph = ({ 'knowledge-base': 'book', 'lexicon-studio': 'languages', 'asset-ledger': 'wallet', pdfline: 'file' })[item.projectSlug || item.slug]
+    const glyph = ({ 'knowledge-base': 'book', 'lexicon-studio': 'languages', 'asset-ledger': 'wallet', 'personal-digital-library': 'book', pdfline: 'file' })[item.projectSlug || item.slug]
       || ({ self: 'grid', ai: 'compass', development: 'code', research: 'book', finance: 'wallet', learning: 'calendar', news: 'file', cloud: 'globe', tools: 'grid' })[item.categoryId]
       || (item.id === 'github' ? 'code' : 'globe');
     return icon(glyph);

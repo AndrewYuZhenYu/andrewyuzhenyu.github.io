@@ -22,9 +22,20 @@ function loadPortal(saved = new Map()) {
 test('public projects and links appear as default entries', () => {
   const { store } = loadPortal();
   const state = store.snapshot();
-  assert.equal(state.items.filter(item => item.kind === 'app').length, 4);
+  assert.equal(state.items.filter(item => item.kind === 'app').length, 5);
+  assert.ok(state.items.find(item => item.id === 'project-personal-digital-library').order < state.items.find(item => item.id === 'project-pdfline').order);
   assert.equal(state.items.find(item => item.id === 'github').url, 'https://github.com/AndrewYuZhenYu');
   assert.equal(state.categories.length, 10);
+});
+
+test('new library appears before PDFLine in a saved four-project portal', () => {
+  const saved = new Map();
+  const oldState = loadPortal().store.snapshot();
+  oldState.items = oldState.items.filter(item => item.id !== 'project-personal-digital-library');
+  oldState.items.find(item => item.id === 'project-pdfline').order = 3;
+  saved.set('andrewyu.portal.v1', JSON.stringify(oldState));
+  const items = loadPortal(saved).store.snapshot().items.filter(item => item.kind === 'app').sort((a, b) => a.order - b.order);
+  assert.ok(items.findIndex(item => item.id === 'project-personal-digital-library') < items.findIndex(item => item.id === 'project-pdfline'));
 });
 
 test('browser edits, category collapse and ordering persist independently', () => {

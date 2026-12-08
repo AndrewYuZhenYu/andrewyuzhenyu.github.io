@@ -54,7 +54,13 @@
           if (!state.hiddenSeedCategoryIds.includes(id) && !state.categories.some(c => c.id === id)) state.categories.push({ id, name, order: state.categories.length });
         }
         publicSeedItems.forEach(item => {
-          if (!state.hiddenSeedIds.includes(item.id) && !state.items.some(existing => existing.id === item.id)) state.items.push(clone(item));
+          if (state.hiddenSeedIds.includes(item.id) || state.items.some(existing => existing.id === item.id)) return;
+          const added = clone(item);
+          if (added.id === 'project-personal-digital-library') {
+            const pdfline = state.items.find(existing => existing.id === 'project-pdfline' && existing.categoryId === added.categoryId);
+            if (pdfline) added.order = pdfline.order - 0.5;
+          }
+          state.items.push(added);
         });
       }
     }

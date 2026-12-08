@@ -21,6 +21,7 @@
 .tone-knowledge-base{color:#7768a7;background:#f0ecf8}
 .tone-lexicon-studio{color:#a77831;background:#fbf2e2}
 .tone-asset-ledger{color:#3974b4;background:#eaf2fb}
+.tone-personal-digital-library{color:#3c8b78;background:#e7f5ef}
 .tone-pdfline{color:#be5353;background:#fbecec}
 .contact-list{display:grid;gap:6px;margin:12px 0 24px;overflow-wrap:anywhere}
 .contact-list a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}

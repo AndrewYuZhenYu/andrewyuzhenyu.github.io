@@ -75,6 +75,30 @@ window.siteContent = {
       }
     },
     {
+      slug: "personal-digital-library",
+      name: "藏书室",
+      english: "Personal Digital Library",
+      category: "个人 · 图书管理",
+      icon: "book",
+      description: "整理个人电子书馆藏、版本、文件与存储位置，支持本地扫描、检索统计和备份。",
+      features: ["馆藏管理", "文件扫描", "数据备份"],
+      url: "https://andrewyuzhenyu.github.io/PersonalDigitalLibrary/",
+      source: "https://github.com/AndrewYuZhenYu/PersonalDigitalLibrary",
+      readme: "https://github.com/AndrewYuZhenYu/PersonalDigitalLibrary/blob/main/README.md",
+      detail: {
+        lead: "把分散的电子书、版本和存储位置整理成可检索的个人馆藏。",
+        overview: "藏书室以书籍为中心，分别管理出版版本、文件和存储位置。可以扫描本地目录、核对文件指纹，搜索馆藏并查看分类、格式和容量统计；还支持阅读进度、书单及数据备份。馆藏首先保存在当前浏览器，可选择登录后同步元数据。",
+        audience: "适合需要整理多设备电子书、追踪重复文件和长期维护个人书目的人。",
+        highlights: [
+          { title: "整理馆藏", text: "登记书籍、版本、文件和存储位置，通过分类、标签、搜索与筛选快速找到内容。" },
+          { title: "扫描与核对", text: "扫描本地文件或目录，计算文件指纹，识别重复文件并辅助核对 PDF、EPUB 元数据。" },
+          { title: "统计与备份", text: "查看馆藏和容量统计，导出 JSON 或含封面的 ZIP 备份；可选用 Firebase 同步元数据。" }
+        ],
+        steps: ["打开网站，先添加书籍或扫描本地电子书目录。", "核对识别结果，整理分类、版本、文件和存储位置。", "在设置中心定期导出备份；需要跨设备管理时，可登录并启用同步。"],
+        note: "馆藏默认保存在当前浏览器。原始电子书文件不会上传；即使启用同步，也只同步元数据和封面缩略图。"
+      }
+    },
+    {
       slug: "pdfline",
       name: "PDFLine",
       english: "PDF Line Tool",

@@ -31,7 +31,8 @@
     const box = make('span', `entry-icon tone-${item.projectSlug || item.categoryId || 'other'}`);
     const image = make('img');
     image.alt = '';
-    if (item.iconUrl) { image.src = item.iconUrl; image.onerror = () => { box.innerHTML = itemIcon(item); }; box.append(image); }
+    const imageUrl = item.iconUrl || (!item.projectSlug && item.kind === 'site' ? new URL('/favicon.ico', item.url).href : '');
+    if (imageUrl) { image.src = imageUrl; image.onerror = () => { box.innerHTML = itemIcon(item); }; box.append(image); }
     else box.innerHTML = itemIcon(item);
     return box;
   }
@@ -50,22 +51,17 @@
     if(item.pinned) tags.append(make('span','entry-tag','置顶'));
     if(item.visits) tags.append(make('span','entry-tag',`访问 ${item.visits} 次`));
     const actions=make('div','entry-actions');
-    if (!isApps) {
-      const visit=make('a','button button-outline button-small','打开'); visit.href=item.url; visit.target='_blank'; visit.rel='noopener noreferrer';
-      visit.addEventListener('click',()=>setTimeout(()=>store.recordVisit(item.id),0)); actions.append(visit);
-    }
+    if (!isApps) actions.append(make('span','entry-destination',url.textContent));
     if(item.projectSlug){const detail=make('a','tiny-button');detail.href=`project.html?project=${encodeURIComponent(item.projectSlug)}`;detail.title='项目介绍';detail.setAttribute('aria-label',`${item.title}项目介绍`);detail.innerHTML=icon('book');actions.append(detail);}
     actions.append(tiny(`${item.title}：${item.favorite?'取消收藏':'收藏'}`,'star',()=>store.upsertItem({...item,favorite:!item.favorite}),item.favorite));
     actions.append(tiny(`${item.title}：${item.pinned?'取消置顶':'置顶'}`,'pin',()=>store.upsertItem({...item,pinned:!item.pinned}),item.pinned));
     actions.append(tiny(`编辑${item.title}`,'edit',()=>openItemDialog(item)));
     actions.append(tiny(`删除${item.title}`,'trash',()=>confirmAction(`删除“${item.title}”？此操作只影响当前浏览器，可通过备份恢复。`,()=>{store.deleteItem(item.id);feedback('条目已删除。');})));
     card.append(head,description,tags,actions);
-    if (isApps) {
-      const launch=make('a','entry-card-hit'); launch.href=item.url; launch.target='_blank'; launch.rel='noopener noreferrer'; launch.draggable=false;
-      launch.setAttribute('aria-label',`打开${item.title}`);
-      launch.addEventListener('click',()=>setTimeout(()=>store.recordVisit(item.id),0));
-      card.prepend(launch);
-    }
+    const launch=make('a','entry-card-hit'); launch.href=item.url; launch.target='_blank'; launch.rel='noopener noreferrer'; launch.draggable=false;
+    launch.setAttribute('aria-label',`打开${item.title}`);
+    launch.addEventListener('click',()=>setTimeout(()=>store.recordVisit(item.id),0));
+    card.prepend(launch);
     card.addEventListener('dragstart',event=>{event.stopPropagation();event.dataTransfer.setData('text/portal-item',item.id);card.classList.add('dragging');});
     card.addEventListener('dragend',()=>card.classList.remove('dragging'));
     card.addEventListener('dragover',event=>{if(event.dataTransfer.types.includes('text/portal-item')){event.preventDefault();card.classList.add('drag-over');}});
@@ -119,24 +115,24 @@
   function renderNavigator(data) {
     renderRecent(data);
     const target=$('category-list'); target.replaceChildren();
+    const sidebar=$('category-index'); sidebar.replaceChildren();
     const favoriteOnly=$('favorite-only').checked;
+    let visibleSections=0;
     data.categories.sort((a,b)=>a.order-b.order).forEach(category=>{
       const all=data.items.filter(item=>item.categoryId===category.id);
       const items=filtered(all.filter(item=>!favoriteOnly||item.favorite));
-      if($('catalog-search').value.trim()&&!items.length)return;
-      const collapsed=data.prefs.collapsed[category.id] ?? (all.length===0);
-      const panel=make('section',`category-panel${collapsed?' collapsed':''}`);
+      if(!items.length)return;
+      visibleSections++;
+      const panel=make('section','category-panel'); panel.id=`category-${category.id}`;
       const header=make('div','category-header');
-      const toggle=make('button','category-toggle');toggle.type='button';toggle.setAttribute('aria-expanded',String(!collapsed));toggle.innerHTML=icon('chevron');toggle.append(make('span','',category.name));
-      toggle.addEventListener('click',()=>store.setCollapsed(category.id,!collapsed));
+      const heading=make('h2','category-heading',category.name);
       const count=make('span','category-count',String(items.length));
       const tools=make('div','category-tools');
       tools.append(tiny(`上移${category.name}`,'upload',()=>store.moveCategory(category.id,-1)),tiny(`下移${category.name}`,'download',()=>store.moveCategory(category.id,1)),tiny(`编辑${category.name}`,'edit',()=>openCategoryDialog(category)));
       if(category.id!=='other')tools.append(tiny(`删除${category.name}`,'trash',()=>confirmAction(`删除分类“${category.name}”？其中的 ${all.length} 个条目会移至“其他”。`,()=>store.deleteCategory(category.id))));
-      header.append(toggle,count,tools);
+      header.append(heading,count,tools);
       const body=make('div','category-body');
-      if(items.length)body.append(makeGrid(items));
-      else body.append(make('p','empty-state',favoriteOnly?'此分类没有收藏条目。':'此分类暂无网站。'));
+      body.append(makeGrid(items));
       panel.append(header,body);
       panel.draggable=true;
       panel.addEventListener('dragstart',event=>{if(event.target!==panel)return;event.dataTransfer.setData('text/portal-category',category.id);});
@@ -149,7 +145,11 @@
         else if(categoryId){event.preventDefault();store.moveCategoryTo(categoryId,category.id);feedback('分类顺序已更新。');}
       });
       target.append(panel);
+      const jump=make('a','category-index-link',category.name); jump.href=`#${panel.id}`;
+      jump.append(make('span','category-index-count',String(items.length)));
+      sidebar.append(jump);
     });
+    if(!visibleSections)target.append(make('p','empty-state',favoriteOnly?'没有符合条件的收藏网站。':'没有找到匹配的网站。'));
     const fileTarget=$('file-list');fileTarget.replaceChildren();
     (window.siteContent.files||[]).forEach(file=>{
       const link=make('a','module-card');link.href=file.url;link.download='';link.innerHTML=icon('file');

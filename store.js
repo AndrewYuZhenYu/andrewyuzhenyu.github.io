@@ -4,8 +4,9 @@
   const projects = window.siteContent?.projects || [];
   const links = window.siteContent?.links || [];
   const seedCategories = [
-    ['self', '自研应用'], ['ai', '人工智能'], ['development', '软件开发'],
-    ['research', '学术研究'], ['finance', '金融经济'], ['learning', '教育学习'],
+    ['self', '自研应用'], ['ai', 'AI 工具'], ['development', '软件开发'],
+    ['research', '科研资源'], ['press-cn', '国内报刊'], ['press-global', '海外报刊'],
+    ['finance', '金融经济'], ['learning', '教育学习'],
     ['news', '新闻资讯'], ['cloud', '云端服务'], ['tools', '实用工具'], ['other', '其他']
   ];
   const clone = value => JSON.parse(JSON.stringify(value));
@@ -21,11 +22,11 @@
     showHome: true, order: index, visits: 0, lastVisited: null, iconUrl: ''
   });
   const seedLinks = links.map((link, index) => ({
-    id: link.url === 'https://github.com/AndrewYuZhenYu' ? 'github' : `link-${index}`,
+    id: index === 0 ? 'github' : index < 4 ? `link-${index}` : `site-${new URL(link.url).host}${new URL(link.url).pathname}`.replace(/[^a-z0-9]+/gi, '-').replace(/-$/, ''),
     title: link.title, url: link.url, description: link.detail || '',
-    categoryId: 'development', kind: 'site', projectSlug: '',
+    categoryId: link.categoryId || 'development', kind: 'site', projectSlug: '',
     pinned: false, favorite: index === 0, showHome: false,
-    order: index, visits: 0, lastVisited: null, iconUrl: ''
+    order: index, visits: 0, lastVisited: null, iconUrl: link.iconUrl || ''
   }));
   const publicSeedItems = [...projects.map(seedItem), ...seedLinks];
   function initial() {
@@ -50,6 +51,10 @@
         state.hiddenSeedCategoryIds ||= [];
         state.prefs ||= { theme: 'system', view: 'grid', collapsed: {}, appView: 'grid' };
         state.prefs.collapsed ||= {};
+        const oldNames = { ai: '人工智能', research: '学术研究' };
+        state.categories.forEach(category => {
+          if (category.name === oldNames[category.id]) category.name = seedCategories.find(([id]) => id === category.id)[1];
+        });
         for (const [id, name] of seedCategories) {
           if (!state.hiddenSeedCategoryIds.includes(id) && !state.categories.some(c => c.id === id)) state.categories.push({ id, name, order: state.categories.length });
         }

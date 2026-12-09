@@ -25,7 +25,15 @@ test('public projects and links appear as default entries', () => {
   assert.equal(state.items.filter(item => item.kind === 'app').length, 5);
   assert.ok(state.items.find(item => item.id === 'project-personal-digital-library').order < state.items.find(item => item.id === 'project-pdfline').order);
   assert.equal(state.items.find(item => item.id === 'github').url, 'https://github.com/AndrewYuZhenYu');
-  assert.equal(state.categories.length, 10);
+  assert.equal(state.items.find(item => item.url === 'https://tboxn.com/').categoryId, 'tools');
+  assert.equal(state.items.find(item => item.url === 'https://zhenti.burningvocabulary.cn/').categoryId, 'learning');
+  assert.equal(state.items.find(item => item.url === 'https://www.408os.cn/guide/').categoryId, 'learning');
+  assert.equal(state.categories.length, 12);
+  assert.equal(state.categories.find(category => category.id === 'ai').name, 'AI 工具');
+  assert.equal(state.categories.find(category => category.id === 'research').name, '科研资源');
+  assert.ok(state.items.some(item => item.title === 'Nature' && item.categoryId === 'research'));
+  assert.ok(state.items.some(item => item.title === '人民日报' && item.categoryId === 'press-cn'));
+  assert.ok(state.items.some(item => item.title === 'The New York Times' && item.categoryId === 'press-global'));
 });
 
 test('new library appears before PDFLine in a saved four-project portal', () => {
@@ -36,6 +44,26 @@ test('new library appears before PDFLine in a saved four-project portal', () => 
   saved.set('andrewyu.portal.v1', JSON.stringify(oldState));
   const items = loadPortal(saved).store.snapshot().items.filter(item => item.kind === 'app').sort((a, b) => a.order - b.order);
   assert.ok(items.findIndex(item => item.id === 'project-personal-digital-library') < items.findIndex(item => item.id === 'project-pdfline'));
+});
+
+test('new public links merge into a saved portal without replacing personal entries', () => {
+  const saved = new Map();
+  const oldState = loadPortal().store.snapshot();
+  oldState.items = oldState.items.filter(item => !['link-1', 'link-2', 'link-3'].includes(item.id) && !item.id.startsWith('site-'));
+  oldState.categories = oldState.categories.filter(category => !['press-cn', 'press-global'].includes(category.id));
+  oldState.categories.find(category => category.id === 'ai').name = '人工智能';
+  oldState.categories.find(category => category.id === 'research').name = '学术研究';
+  oldState.items.push({ id: 'personal', title: 'Personal link', url: 'https://example.org', description: '', categoryId: 'other', kind: 'site', order: 0 });
+  saved.set('andrewyu.portal.v1', JSON.stringify(oldState));
+  const items = loadPortal(saved).store.snapshot().items;
+  assert.ok(items.some(item => item.id === 'personal'));
+  for (const id of ['link-1', 'link-2', 'link-3']) assert.ok(items.some(item => item.id === id));
+  assert.ok(items.some(item => item.title === 'ChatGPT'));
+  assert.ok(items.some(item => item.title === '人民日报'));
+  const categories = loadPortal(saved).store.snapshot().categories;
+  assert.equal(categories.find(category => category.id === 'ai').name, 'AI 工具');
+  assert.equal(categories.find(category => category.id === 'research').name, '科研资源');
+  assert.ok(categories.some(category => category.id === 'press-cn'));
 });
 
 test('browser edits, category collapse and ordering persist independently', () => {

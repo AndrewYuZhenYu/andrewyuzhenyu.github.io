@@ -18,7 +18,7 @@ OUT.mkdir(exist_ok=True)
 SNAPSHOT = '''global.window={};global.localStorage={getItem:()=>null,setItem:()=>{}};require('./content.js');require('./store.js');process.stdout.write(JSON.stringify(window.portalStore.snapshot().items.map(({id,url})=>({id,url}))));'''
 items = json.loads(subprocess.check_output(['node', '-e', SNAPSHOT], cwd=ROOT, text=True))
 local_icons = {
-    'project-knowledge-base': ROOT.parent / 'My_HTML_Knowledge_Base/assets/favicon.png',
+    'project-knowledge-base': ROOT / 'scripts/assets/knowledge-base-logo.png',
     'project-lexicon-studio': ROOT.parent / 'dictionary_API/assets/huanyu-wentong-favicon.png',
     'project-asset-ledger': ROOT.parent / 'PersonalAssetLedger/assets/asset-ledger-icon.png',
     'project-personal-digital-library': ROOT.parent / 'PersonalDigitalLibrary/public/icons/icon-192.png',
@@ -60,6 +60,10 @@ def fetch(item):
     if target.is_file():
         result = png(target.read_bytes())
         return identifier, len(result), hashlib.sha256(result).hexdigest(), 'already saved'
+    if identifier == 'project-pdfline':
+        subprocess.run(['python3', str(ROOT / 'scripts/build_pdfline_icon.py')], check=True)
+        result = png(target.read_bytes())
+        return identifier, len(result), hashlib.sha256(result).hexdigest(), 'drawn locally'
     source = local_icons.get(identifier)
     if source and source.is_file():
         result = png(source.read_bytes())

@@ -61,3 +61,8 @@
 .footer-base{border-color:rgba(255,255,255,.18);color:#aebed0;margin-top:29px}
 @media(max-width:750px){.section{padding:46px 0}.section-tight{padding:37px 0}.page-hero{padding:27px 0 26px}.page-hero h1{font-size:clamp(27px,8vw,35px)}.footer-vision{grid-template-columns:1fr;gap:18px}.footer-interests{justify-content:flex-start}}
 @media(max-width:540px){.page-hero{padding:20px 0 18px}.page-hero h1{font-size:29px;line-height:1.16}.page-hero p:last-child{font-size:14px;line-height:1.55}.catalog-toolbar #catalog-category,.catalog-toolbar #catalog-sort{flex:1 1 calc(50% - 5px);width:calc(50% - 5px);min-width:0}}
+
+.project-icon img{width:32px;height:32px;object-fit:contain}
+.editor-form input[type=file]{padding:8px 12px;height:auto}
+.upload-help{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
+.editor-form .form-actions button:disabled{opacity:.6;cursor:wait}

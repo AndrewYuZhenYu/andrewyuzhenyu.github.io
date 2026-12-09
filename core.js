@@ -40,6 +40,23 @@
       || (item.id === 'github' ? 'code' : 'globe');
     return icon(glyph);
   }
+  const iconVersion = Date.now();
+  const iconPreviews = new Map();
+  function itemImage(item) {
+    const image = document.createElement('img');
+    const id = item.id || (item.slug ? `project-${item.slug}` : '');
+    const safeId = /^[a-z0-9-]+$/i.test(id) ? id : '';
+    image.alt = '';
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    image.src = iconPreviews.get(safeId) || `assets/nav-icons/${safeId || 'default'}.png?v=${iconVersion}`;
+    image.onerror = () => {
+      image.onerror = null;
+      image.src = `assets/nav-icons/default.png?v=${iconVersion}`;
+    };
+    return image;
+  }
+  function setIconPreview(id, dataUrl) { iconPreviews.set(id, dataUrl); }
   const nav = [
     ['home', '首页', 'index.html'], ['about', '关于我', 'about.html'],
     ['apps', '应用中心', 'apps.html'], ['navigator', '网站导航', 'navigator.html']
@@ -115,5 +132,5 @@
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
   searchInput.addEventListener('input', () => search(searchInput.value));
   document.addEventListener('keydown', event => { if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); openSearch(); } });
-  window.portalUI = { icon, itemIcon, nav, openSearch };
+  window.portalUI = { icon, itemIcon, itemImage, setIconPreview, nav, openSearch };
 })();

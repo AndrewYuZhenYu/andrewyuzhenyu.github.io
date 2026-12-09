@@ -1,6 +1,6 @@
 (function () {
   const store = window.portalStore;
-  const { icon, itemIcon } = window.portalUI;
+  const { icon, itemImage, setIconPreview } = window.portalUI;
   const mode = document.body.dataset.page;
   const isApps = mode === 'apps';
   const $ = id => document.getElementById(id);
@@ -8,10 +8,11 @@
   const prefs = store.snapshot().prefs;
   const viewKey = isApps ? 'appView' : 'view';
   const sortKey = isApps ? 'appSort' : 'navSort';
+  let githubToken = '';
   $('catalog-sort').value = prefs[sortKey] || 'custom';
   if (!isApps) $('favorite-only').checked = !!prefs.favoriteOnly;
   const itemDialog = make('dialog', 'editor-dialog');
-  itemDialog.innerHTML = `<div class="editor-head"><h2 id="item-form-title">添加条目</h2><button class="icon-button" type="button" data-close aria-label="关闭">${icon('close')}</button></div><form class="editor-form" id="item-form"><label>名称<input class="control-input" name="title" maxlength="80" required></label><label>网址<input class="control-input" name="url" type="url" placeholder="https://" required></label><label class="full">简介<textarea name="description" maxlength="240" placeholder="这个入口可以做什么"></textarea></label><label>分类<select class="control-select" name="categoryId"></select></label><label>条目类型<select class="control-select" name="kind"><option value="app">应用</option><option value="site">网站</option></select></label><label class="full">自定义图标地址（可选）<input class="control-input" name="iconUrl" type="url" placeholder="https://example.com/icon.png"></label><div class="check-row"><label><input type="checkbox" name="favorite"> 收藏</label><label><input type="checkbox" name="pinned"> 置顶</label><label><input type="checkbox" name="showHome"> 显示在首页</label></div><p class="form-feedback" id="item-form-error" role="alert"></p><div class="form-actions"><button class="button button-outline" type="button" data-close>取消</button><button class="button button-primary" type="submit">保存</button></div></form>`;
+  itemDialog.innerHTML = `<div class="editor-head"><h2 id="item-form-title">添加条目</h2><button class="icon-button" type="button" data-close aria-label="关闭">${icon('close')}</button></div><form class="editor-form" id="item-form"><label>名称<input class="control-input" name="title" maxlength="80" required></label><label>网址<input class="control-input" name="url" type="url" placeholder="https://" required></label><label class="full">简介<textarea name="description" maxlength="240" placeholder="这个入口可以做什么"></textarea></label><label>分类<select class="control-select" name="categoryId"></select></label><label>条目类型<select class="control-select" name="kind"><option value="app">应用</option><option value="site">网站</option></select></label><label class="full">上传图标（PNG、JPG、WebP，选填）<input class="control-input" name="iconFile" type="file" accept="image/png,image/jpeg,image/webp"></label><label class="full">GitHub 写入令牌（仅上传图标时需要）<input class="control-input" name="iconToken" type="password" autocomplete="off" spellcheck="false" placeholder="具有本仓库 Contents 写入权限"></label><p class="upload-help full">图片会转换为 128 × 128 PNG，直接提交到 GitHub 仓库并覆盖原图。令牌只在本次页面会话中使用；GitHub Pages 更新后所有页面可见。</p><div class="check-row"><label><input type="checkbox" name="favorite"> 收藏</label><label><input type="checkbox" name="pinned"> 置顶</label><label><input type="checkbox" name="showHome"> 显示在首页</label></div><p class="form-feedback" id="item-form-error" role="alert"></p><div class="form-actions"><button class="button button-outline" type="button" data-close>取消</button><button class="button button-primary" type="submit">保存</button></div></form>`;
   const categoryDialog = make('dialog', 'editor-dialog');
   categoryDialog.innerHTML = `<div class="editor-head"><h2 id="category-form-title">新建分类</h2><button class="icon-button" type="button" data-close aria-label="关闭">${icon('close')}</button></div><form class="editor-form" id="category-form"><label class="full">分类名称<input class="control-input" name="name" maxlength="40" required></label><p class="form-feedback" id="category-form-error" role="alert"></p><div class="form-actions"><button class="button button-outline" type="button" data-close>取消</button><button class="button button-primary" type="submit">保存</button></div></form>`;
   const confirmDialog = make('dialog', 'editor-dialog');
@@ -29,11 +30,7 @@
   }
   function iconFor(item) {
     const box = make('span', `entry-icon tone-${item.projectSlug || item.categoryId || 'other'}`);
-    const image = make('img');
-    image.alt = '';
-    const imageUrl = item.iconUrl || (!item.projectSlug && item.kind === 'site' ? new URL('/favicon.ico', item.url).href : '');
-    if (imageUrl) { image.src = imageUrl; image.onerror = () => { box.innerHTML = itemIcon(item); }; box.append(image); }
-    else box.innerHTML = itemIcon(item);
+    box.append(itemImage(item));
     return box;
   }
   function tiny(name, glyph, action, active = false) {
@@ -173,16 +170,31 @@
     form.elements.description.value=item?.description||'';
     form.elements.categoryId.value=item?.categoryId||(isApps?'self':'other');
     form.elements.kind.value=item?.kind||(isApps?'app':'site');
-    form.elements.iconUrl.value=item?.iconUrl||'';
+    form.elements.iconToken.placeholder=githubToken?'本次页面会话已授权':'具有本仓库 Contents 写入权限';
     form.elements.favorite.checked=!!item?.favorite;
     form.elements.pinned.checked=!!item?.pinned;
     form.elements.showHome.checked=!!item?.showHome;
     itemDialog.showModal();form.elements.title.focus();
   }
-  $('item-form').addEventListener('submit',event=>{
+  $('item-form').addEventListener('submit',async event=>{
     event.preventDefault();const form=event.currentTarget;
-    try{store.upsertItem({id:form.dataset.id||undefined,title:form.elements.title.value,url:form.elements.url.value,description:form.elements.description.value,categoryId:form.elements.categoryId.value,kind:form.elements.kind.value,iconUrl:form.elements.iconUrl.value,favorite:form.elements.favorite.checked,pinned:form.elements.pinned.checked,showHome:form.elements.showHome.checked});itemDialog.close();feedback('条目已保存到当前浏览器。');}
-    catch(error){$('item-form-error').textContent=error.message;}
+    const submit=form.querySelector('[type="submit"]');submit.disabled=true;$('item-form-error').textContent='';
+    try{
+      const file=form.elements.iconFile.files[0];
+      const id=form.dataset.id || (file ? `custom-${crypto.randomUUID()}` : undefined);
+      const input={id,title:form.elements.title.value,url:form.elements.url.value,description:form.elements.description.value,categoryId:form.elements.categoryId.value,kind:form.elements.kind.value,favorite:form.elements.favorite.checked,pinned:form.elements.pinned.checked,showHome:form.elements.showHome.checked};
+      if(file){
+        if(!store.validUrl(input.url)||!input.title.trim())throw new Error('请先填写名称和有效网址。');
+        const token=form.elements.iconToken.value.trim()||githubToken;
+        const dataUrl=await window.portalGithubIcons.prepare(file);
+        await window.portalGithubIcons.upload(id,input.title,dataUrl,token);
+        githubToken=token;
+        setIconPreview(id,dataUrl);
+      }
+      store.upsertItem(input);itemDialog.close();form.elements.iconToken.value='';
+      feedback(file?'图标已提交到 GitHub；网站部署完成后所有页面都会显示新图标。':'条目已保存到当前浏览器。');
+    }catch(error){$('item-form-error').textContent=error.message;}
+    finally{submit.disabled=false;}
   });
   function openCategoryDialog(category=null){
     const form=$('category-form');form.reset();form.dataset.id=category?.id||'';$('category-form-title').textContent=category?'编辑分类':'新建分类';$('category-form-error').textContent='';form.elements.name.value=category?.name||'';categoryDialog.showModal();form.elements.name.focus();

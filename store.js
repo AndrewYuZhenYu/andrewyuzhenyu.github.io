@@ -19,14 +19,14 @@
     id: `project-${project.slug}`, title: project.name, url: project.url,
     description: project.description, categoryId: 'self', kind: 'app',
     projectSlug: project.slug, pinned: index < 2, favorite: false,
-    showHome: true, order: index, visits: 0, lastVisited: null, iconUrl: ''
+    showHome: true, order: index, visits: 0, lastVisited: null
   });
   const seedLinks = links.map((link, index) => ({
     id: index === 0 ? 'github' : index < 4 ? `link-${index}` : `site-${new URL(link.url).host}${new URL(link.url).pathname}`.replace(/[^a-z0-9]+/gi, '-').replace(/-$/, ''),
     title: link.title, url: link.url, description: link.detail || '',
     categoryId: link.categoryId || 'development', kind: 'site', projectSlug: '',
     pinned: false, favorite: index === 0, showHome: false,
-    order: index, visits: 0, lastVisited: null, iconUrl: link.iconUrl || ''
+    order: index, visits: 0, lastVisited: null
   }));
   const publicSeedItems = [...projects.map(seedItem), ...seedLinks];
   function initial() {
@@ -47,6 +47,7 @@
       const parsed = JSON.parse(raw);
       if (parsed.version === 1 && Array.isArray(parsed.categories) && Array.isArray(parsed.items)) {
         state = parsed;
+        state.items.forEach(item => { delete item.iconUrl; });
         state.hiddenSeedIds ||= [];
         state.hiddenSeedCategoryIds ||= [];
         state.prefs ||= { theme: 'system', view: 'grid', collapsed: {}, appView: 'grid' };
@@ -84,15 +85,13 @@
     if (!title) fail('请输入名称。');
     if (!validUrl(url)) fail('网址必须以 https:// 或 http:// 开头。');
     const categoryId = state.categories.some(c => c.id === input.categoryId) ? input.categoryId : 'other';
-    const iconUrl = cleanText(input.iconUrl, 2000);
-    if (iconUrl && !validUrl(iconUrl)) fail('图标地址必须是有效的 HTTP(S) 网址。');
     return {
-      id: prior?.id || uid(), title, url, description: cleanText(input.description, 240),
+      id: prior?.id || (/^custom-[a-f0-9-]{36}$/i.test(input.id || '') && !state.items.some(item => item.id === input.id) ? input.id : uid()), title, url, description: cleanText(input.description, 240),
       categoryId, kind: input.kind === 'app' ? 'app' : 'site',
       projectSlug: cleanText(prior?.projectSlug || input.projectSlug, 80),
       pinned: !!input.pinned, favorite: !!input.favorite, showHome: !!input.showHome,
       order: prior?.order ?? state.items.filter(i => i.categoryId === categoryId).length,
-      visits: prior?.visits || 0, lastVisited: prior?.lastVisited || null, iconUrl
+      visits: prior?.visits || 0, lastVisited: prior?.lastVisited || null
     };
   }
   function upsertItem(input) {

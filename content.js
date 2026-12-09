@@ -199,10 +199,10 @@ window.siteContent = {
     { name: "IELTS Vocabulary", description: "项目资料与公开入口待补充。", category: "语言学习" }
   ],
   links: [
-    { title: "GitHub 主页", detail: "查看所有公开仓库", url: "https://github.com/AndrewYuZhenYu", categoryId: "development", iconUrl: "https://github.githubassets.com/favicons/favicon.svg" },
-    { title: "Tbox 导航", detail: "发现实用网站、工具与资源", url: "https://tboxn.com/", categoryId: "tools", iconUrl: "https://tboxn.com/favicon.ico" },
-    { title: "英语真题在线", detail: "按试卷排版练习考研英语与四六级真题", url: "https://zhenti.burningvocabulary.cn/", categoryId: "learning", iconUrl: "https://zhenti.burningvocabulary.cn/favicon.ico" },
-    { title: "408 真题系统", detail: "计算机考研 408 真题练习与进度追踪", url: "https://www.408os.cn/guide/", categoryId: "learning", iconUrl: "https://www.408os.cn/favicon.ico" },
+    { title: "GitHub 主页", detail: "查看所有公开仓库", url: "https://github.com/AndrewYuZhenYu", categoryId: "development" },
+    { title: "Tbox 导航", detail: "发现实用网站、工具与资源", url: "https://tboxn.com/", categoryId: "tools" },
+    { title: "英语真题在线", detail: "按试卷排版练习考研英语与四六级真题", url: "https://zhenti.burningvocabulary.cn/", categoryId: "learning" },
+    { title: "408 真题系统", detail: "计算机考研 408 真题练习与进度追踪", url: "https://www.408os.cn/guide/", categoryId: "learning" },
     ...curatedLinks
   ],
   files: [

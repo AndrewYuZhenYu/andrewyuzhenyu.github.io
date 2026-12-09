@@ -1,6 +1,6 @@
 (function () {
   const content = window.siteContent;
-  const { icon, itemIcon } = window.portalUI;
+  const { icon, itemImage } = window.portalUI;
   const grid = document.getElementById('project-grid');
   const filters = document.getElementById('project-filters');
   const categories = ['全部', ...new Set(content.projects.map(p => p.category.split(' · ')[0]))];
@@ -9,7 +9,7 @@
   function external(label,url,secondary=false) { const a=make('a',secondary?'secondary':'',label); a.href=url; a.target='_blank'; a.rel='noopener noreferrer'; return a; }
   function card(project) {
     const node=make('article','project-card');
-    const head=make('div','project-head'); const symbol=make('span',`project-icon tone-${project.slug}`); symbol.innerHTML=itemIcon(project); head.append(symbol,make('span','status','已上线'));
+    const head=make('div','project-head'); const symbol=make('span',`project-icon tone-${project.slug}`); symbol.append(itemImage(project)); head.append(symbol,make('span','status','已上线'));
     const main=make('div','project-main'); main.append(make('h3','',project.name),make('p','project-english',project.english),make('p','',project.description));
     const tags=make('div','tag-row'); project.features.forEach(x=>tags.append(make('span','chip',x)));
     const links=make('div','project-links'); const detail=make('a','','查看介绍'); detail.href=`project.html?project=${encodeURIComponent(project.slug)}`;

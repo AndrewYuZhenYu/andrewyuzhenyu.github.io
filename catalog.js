@@ -51,7 +51,7 @@
     if(item.pinned) tags.append(make('span','entry-tag','置顶'));
     if(item.visits) tags.append(make('span','entry-tag',`访问 ${item.visits} 次`));
     const actions=make('div','entry-actions');
-    if (!isApps) actions.append(make('span','entry-destination',url.textContent));
+    if (!isApps) actions.append(make('span','entry-destination','访问网站 ↗'));
     if(item.projectSlug){const detail=make('a','tiny-button');detail.href=`project.html?project=${encodeURIComponent(item.projectSlug)}`;detail.title='项目介绍';detail.setAttribute('aria-label',`${item.title}项目介绍`);detail.innerHTML=icon('book');actions.append(detail);}
     actions.append(tiny(`${item.title}：${item.favorite?'取消收藏':'收藏'}`,'star',()=>store.upsertItem({...item,favorite:!item.favorite}),item.favorite));
     actions.append(tiny(`${item.title}：${item.pinned?'取消置顶':'置顶'}`,'pin',()=>store.upsertItem({...item,pinned:!item.pinned}),item.pinned));
@@ -113,7 +113,6 @@
     section.append(heading,grid); target.append(section);
   }
   function renderNavigator(data) {
-    renderRecent(data);
     const target=$('category-list'); target.replaceChildren();
     const sidebar=$('category-index'); sidebar.replaceChildren();
     const favoriteOnly=$('favorite-only').checked;

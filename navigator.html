@@ -6,13 +6,14 @@
   <meta name="description" content="AndrewYU 的网站导航：直接浏览自研应用、学习资源与常用网站。">
   <title>网站导航 · AndrewYU</title>
   <link rel="icon" href="assets/favicon-48.png" type="image/png" sizes="48x48">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="navigator.css">
-  <script src="content.js" defer></script>
-  <script src="store.js" defer></script>
-  <script src="i18n.js" defer></script>
-  <script src="core.js" defer></script>
-  <script src="catalog.js" defer></script>
+  <!-- Keep the navigation asset versions in sync so a cached script cannot run against newer markup. -->
+  <link rel="stylesheet" href="styles.css?v=nav-20261209-2">
+  <link rel="stylesheet" href="navigator.css?v=nav-20261209-2">
+  <script src="content.js?v=nav-20261209-2" defer></script>
+  <script src="store.js?v=nav-20261209-2" defer></script>
+  <script src="i18n.js?v=nav-20261209-2" defer></script>
+  <script src="core.js?v=nav-20261209-2" defer></script>
+  <script src="catalog.js?v=nav-20261209-2" defer></script>
 </head>
 <body data-page="navigator">
   <a class="skip-link" href="#main">跳到正文</a>
@@ -25,25 +26,22 @@
           <nav id="category-index" aria-label="跳转到分类"></nav>
         </aside>
         <div class="navigator-content">
-      <section class="page-hero">
-        <p class="eyebrow">WEB NAVIGATOR / 网站导航</p>
-        <h1>网站导航</h1>
-        <p>常用网站直接展示，点击卡片即可打开；也可以搜索名称和网址。</p>
-      </section>
+      <div class="navigator-intro"><h1>网站导航</h1><p>点击卡片直接打开网站</p></div>
       <div class="catalog-toolbar">
         <input class="control-input" id="catalog-search" type="search" placeholder="搜索网站、地址或介绍" aria-label="搜索网站">
         <select class="control-select" id="catalog-sort" aria-label="排序"><option value="custom">自定义排序</option><option value="name">名称排序</option><option value="visits">常用优先</option><option value="recent">最近访问</option></select>
         <label class="catalog-favorite"><input id="favorite-only" type="checkbox"> 仅看收藏</label>
         <div class="toolbar-spacer"></div>
         <div class="view-switch" id="view-switch" role="group" aria-label="显示模式"></div>
-        <button class="button button-outline" id="catalog-import" type="button">导入</button>
-        <button class="button button-outline" id="catalog-export" type="button">导出备份</button>
-        <button class="button button-outline" id="category-add" type="button">新建分类</button>
-        <button class="button button-primary" id="catalog-add" type="button">添加网站</button>
+        <details class="catalog-manage"><summary>管理导航</summary><div class="catalog-manage-actions">
+          <button class="button button-outline" id="catalog-import" type="button">导入</button>
+          <button class="button button-outline" id="catalog-export" type="button">导出备份</button>
+          <button class="button button-outline" id="category-add" type="button">新建分类</button>
+          <button class="button button-primary" id="catalog-add" type="button">添加网站</button>
+        </div></details>
       </div>
       <input id="catalog-file" type="file" accept=".json,.html,.htm,application/json,text/html" hidden>
       <p class="catalog-feedback" id="catalog-feedback" role="status"></p>
-          <div id="recent-links"></div>
           <div id="category-list"></div>
         </div>
       </div>
